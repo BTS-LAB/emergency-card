@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Card</title>
+<style>
+body{font-family:Arial,sans-serif;padding:20px;max-width:400px;margin:auto;background:#f5f5f5}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-bottom:20px}
+input,textarea{width:100%;padding:8px;margin:6px 0;border:1px solid #ccc;border-radius:6px}
+button{padding:10px 16px;background:#007bff;color:white;border:none;border-radius:6px;cursor:pointer;margin:6px 0}
+</style>
+</head>
+<body>
+<div id="form">
+<input id="name" placeholder="Name">
+<input id="blood" placeholder="Blood Group">
+<textarea id="allergies" placeholder="Allergies / Medical Conditions"></textarea>
+<input id="contact" placeholder="Emergency Contact Number">
+<button onclick="createQR()">Create QR</button>
+</div>
+
+<div id="cardView" class="card" style="display:none">
+<h2 id="cName"></h2>
+<p><b>Blood Group:</b> <span id="cBlood"></span></p>
+<p><b>Allergies:</b> <span id="cAllergies"></span></p>
+<p><b>Emergency Contact:</b> <span id="cContact"></span></p>
+<img id="qrImg" style="margin-top:10px">
+</div>
+
+<script>
+function createQR(){
+let n=document.getElementById('name').value;
+let b=document.getElementById('blood').value;
+let a=document.getElementById('allergies').value;
+let c=document.getElementById('contact').value;
+
+let data=`Name: ${n||'-'}\nBlood: ${b||'-'}\nAllergies: ${a||'-'}\nContact: ${c||'-'}`;
+let url=`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(data)}`;
+
+document.getElementById('cName').innerText=n||'No Name';
+document.getElementById('cBlood').innerText=b||'-';
+document.getElementById('cAllergies').innerText=a||'-';
+document.getElementById('cContact').innerText=c||'-';
+document.getElementById('qrImg').src=url;
+
+document.getElementById('form').style.display='none';
+document.getElementById('cardView').style.display='block';
+}
+</script>
+</body>
+</html>
